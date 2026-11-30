@@ -1,0 +1,298 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ========================================
+   QUEUELESS DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+
+  --color-ivory: #F3F1EA;
+  --color-ivory-dark: #EAE8DF;
+  --color-white: #FFFFFF;
+
+  --color-sage: #91A99A;
+  --color-sage-light: #E8EEE9;
+  --color-sage-dark: #718C7C;
+
+  --color-forest: #31594B;
+  --color-forest-dark: #244638;
+  --color-forest-light: #E1EAE4;
+
+  --color-text: #26372F;
+  --color-text-secondary: #718078;
+  --color-text-muted: #9AA49D;
+
+  --color-border: #E7E6DF;
+  --color-border-dark: #DADDD5;
+
+  --color-warning: #A77D36;
+  --color-warning-bg: #F5EEDC;
+
+  --color-info: #66899A;
+  --color-info-bg: #E8EFF2;
+
+  --color-success: #4E8062;
+  --color-success-bg: #E5EEE7;
+
+  --color-danger: #B65F58;
+  --color-danger-bg: #F7EAE8;
+
+  color: var(--color-text);
+  background: var(--color-ivory);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   BASE
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-ivory);
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-sage-light);
+  color: var(--color-forest-dark);
+}
+
+/* ========================================
+   SCROLLBARS
+======================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C9D2CA transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #C9D2CA;
+  border-radius: 20px;
+}
+
+/* ========================================
+   REUSABLE APPLICATION STYLES
+======================================== */
+
+.app-background {
+  min-height: 100vh;
+  background: var(--color-ivory);
+}
+
+.surface-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.surface-card-soft {
+  background: #F8F8F4;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-forest);
+  border-radius: 9px;
+  background: var(--color-forest);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.primary-button:hover {
+  background: var(--color-forest-dark);
+  border-color: var(--color-forest-dark);
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 9px;
+  background: white;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease;
+}
+
+.secondary-button:hover {
+  background: #F7F8F5;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--color-text);
+  font-size: 13px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input:focus {
+  border-color: var(--color-sage-dark);
+  box-shadow: 0 0 0 3px rgba(145, 169, 154, 0.18);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-input {
+  padding-left: 42px;
+}
+
+/* ========================================
+   QUEUE STATUS BADGES
+======================================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-waiting {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-assigned {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.status-in-service {
+  background: var(--color-sage-light);
+  color: var(--color-forest);
+}
+
+.status-completed {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-cancelled {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* ========================================
+   PAGE LAYOUT
+======================================== */
+
+.page-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px 32px;
+}
+
+.page-title {
+  color: var(--color-text);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.page-description {
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.section-title {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 22px 16px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+}
